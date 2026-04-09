@@ -1,0 +1,14 @@
+services:
+  ansible-bot:
+    build: .
+    container_name: ansible_assistant
+    ports:
+      - "8000:8000"
+    environment:
+      # Allows ChatOllama to connect to Ollama running on the host machine
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      # This is crucial for Docker containers to be able to resolve 'host.docker.internal'
+      # It natively works on Docker Desktop (Windows/Mac)
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

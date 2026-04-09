@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Ansible Automation Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ansible AI Assistant</h1>
+      <p class="subtitle">Describe your infrastructure needs, and I'll generate the Ansible Playbook.</p>
+    </header>
+
+    <div class="glass-panel">
+      <div class="input-group">
+        <label for="prompt">What do you want to automate?</label>
+        <textarea id="prompt" placeholder="e.g. Install nginx and start the service on Ubuntu servers..."></textarea>
+      </div>
+      <div style="margin-top: 1rem; text-align: right;">
+        <button id="generateBtn" class="btn btn-primary">
+          <div class="loader" id="genLoader"></div>
+          Generate Playbook
+        </button>
+      </div>
+    </div>
+
+    <div id="workspace" class="workspace hidden">
+      <!-- Playbook Display Panel -->
+      <div class="glass-panel" style="display: flex; flex-direction: column;">
+        <div class="panel-header">
+          <label>Generated Playbook (YAML)</label>
+          <button id="executeBtn" class="btn btn-accent" style="padding: 0.4rem 1rem; font-size: 0.9rem;">
+            <div class="loader" id="execLoader"></div>
+            Execute Run
+          </button>
+        </div>
+        <div id="playbookCode" class="code-block"></div>
+        <div style="margin-top: 1rem;">
+          <label>Explanation</label>
+          <div id="explanationText" style="margin-top: 0.5rem; font-size: 0.95rem; color: var(--text-secondary);"></div>
+        </div>
+      </div>
+
+      <!-- Execution Output Panel -->
+      <div class="glass-panel">
+        <div class="panel-header">
+          <label>Execution Logs <span style="color:var(--text-secondary); font-size: 0.8rem; text-transform:none;">(Simulator)</span></label>
+        </div>
+        <div id="terminalOutput" class="terminal-block">Waiting for execution...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
